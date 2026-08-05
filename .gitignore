@@ -1,0 +1,25 @@
+# Build artifacts
+build/
+target/
+*.jar
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.lock.hcl
+terraform/terraform.tfvars
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Leiningen
+.lein-*
+.nrepl-port
+profiles.clj
