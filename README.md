@@ -40,7 +40,7 @@ Containerised deployment of a microservices-based online newsfeed application, c
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/melio-infra-problem.git
+git clone https://github.com/mkhle/melio-infra-problem.git
 cd melio-infra-problem
 
 # Build and start all services
