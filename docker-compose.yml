@@ -1,0 +1,54 @@
+services:
+  quotes:
+    build:
+      context: .
+      dockerfile: quotes/Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      - APP_PORT=8080
+    networks:
+      - newsfeed-network
+
+  newsfeed:
+    build:
+      context: .
+      dockerfile: newsfeed/Dockerfile
+    ports:
+      - "8082:8080"
+    environment:
+      - APP_PORT=8080
+    networks:
+      - newsfeed-network
+
+  static:
+    build:
+      context: .
+      dockerfile: static/Dockerfile
+    ports:
+      - "8000:80"
+    networks:
+      - newsfeed-network
+
+  front-end:
+    build:
+      context: .
+      dockerfile: front-end/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - APP_PORT=8080
+      - STATIC_URL=http://localhost:8000
+      - QUOTE_SERVICE_URL=http://quotes:8080
+      - NEWSFEED_SERVICE_URL=http://newsfeed:8080
+      - NEWSFEED_SERVICE_TOKEN=T1&eWbYXNWG1w1^YGKDPxAWJ@^et^&kX
+    depends_on:
+      - quotes
+      - newsfeed
+      - static
+    networks:
+      - newsfeed-network
+
+networks:
+  newsfeed-network:
+    driver: bridge
