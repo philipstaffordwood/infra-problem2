@@ -14,3 +14,13 @@ pom.xml.asc
 .DS_Store
 *.iml
 .idea/
+infra/terraform.tfvars
+
+infra/.terraform/
+infra/.terraform.lock.hcl
+# Terraform files
+infra/*.tfstate.backup
+infra/*.tfstate
+
+# Local environment secrets
+.env
